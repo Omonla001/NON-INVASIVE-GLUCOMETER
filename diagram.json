@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "OLUTECH CYBERWORLD",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 131,
+      "left": -153.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 44.6,
+      "left": -153.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -140.86,
+      "left": 105.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "board-ds18b20", "id": "temp1", "top": 94.87, "left": 253.68, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 186.35,
+      "left": 153.6,
+      "attrs": { "value": "4700" }
+    },
+    { "type": "chip-gy-max30102", "id": "chip1", "top": -123.78, "left": -187.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-38.4", "h-182.4", "v201.6" ] ],
+    [ "chip1:GND", "esp:GND.1", "black", [ "h-9.6", "v105.6", "h153.6", "v153.6" ] ],
+    [ "chip1:VCC", "esp:3V3", "red", [ "h-38.4", "v115.2" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v0", "h-211.05", "v144" ] ],
+    [ "oled1:SDA", "esp:21", "yellow", [ "v-28.8", "h76.87", "v163.2" ] ],
+    [ "oled1:SCL", "esp:22", "#8f4814", [ "v-38.4", "h125.1", "v201.6" ] ],
+    [ "chip1:SDA", "esp:21", "green", [ "v57.6", "h251.41", "v115.2" ] ],
+    [ "chip1:SCL", "esp:22", "green", [ "h11.41", "v96", "h220.8", "v57.6" ] ],
+    [ "temp1:VCC", "esp:3V3", "red", [ "v86.4", "h0", "v96", "h-307.2", "v-297.6" ] ],
+    [ "temp1:GND", "esp:GND.3", "black", [ "v-9.6", "h-124.8", "v-48" ] ],
+    [ "btn2:2.r", "esp:32", "green", [ "h29", "v19.4" ] ],
+    [ "btn1:1.r", "esp:33", "green", [ "v-38.4", "h38.6", "v-9.6" ] ],
+    [ "temp1:DQ", "r1:2", "orange", [ "v0" ] ],
+    [ "r1:1", "esp:3V3", "orange", [ "v0", "h-28.8", "v144", "h-153.6", "v-307.2" ] ],
+    [ "temp1:DQ", "esp:4", "orange", [ "v19.2", "h-144", "v-19.2" ] ],
+    [ "btn1:2.r", "esp:GND.1", "black", [ "h38.6", "v0.2" ] ],
+    [ "btn2:1.r", "esp:GND.1", "black", [ "v0", "h29", "v86.4", "h0", "v9.6", "h57.6" ] ]
+  ],
+  "dependencies": {}
+}
