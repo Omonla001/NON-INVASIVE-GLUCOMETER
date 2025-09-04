@@ -16,16 +16,36 @@ void oled_show_welcome() {
   u8g2.sendBuffer();
 }
 
-void oled_update(double glucose, double temperature) {
+void oled_show_screen(double glucose, double temperature, bool connected) {
   u8g2.clearBuffer();
   u8g2.setFont(u8g2_font_6x10_tr);
 
+  // Title
+  u8g2.drawStr(0, 10, "Glucose Monitor");
+
+  // Glucose
   char buf[32];
-  sprintf(buf, "Glucose: %.2f mg/dL", glucose);
-  u8g2.drawStr(0, 20, buf);
-  
-  sprintf(buf, "Temp: %.2f C", temperature);
+  if (connected) {
+    sprintf(buf, "Glucose: %.2f mg/dL", glucose);
+  } else {
+    sprintf(buf, "Glucose: ----");
+  }
+  u8g2.drawStr(0, 25, buf);
+
+  // Temperature
+  if (connected) {
+    sprintf(buf, "Temp: %.2f C", temperature);
+  } else {
+    sprintf(buf, "Temp: ----");
+  }
   u8g2.drawStr(0, 40, buf);
+
+  // Status
+  if (connected) {
+    u8g2.drawStr(0, 55, "Device Connected");
+  } else {
+    u8g2.drawStr(0, 55, "Connect your device");
+  }
 
   u8g2.sendBuffer();
 }
@@ -38,13 +58,6 @@ void oled_clear_readings() {
   u8g2.sendBuffer();
 }
 
-void oled_show_status(const char *msg) {
-  u8g2.clearBuffer();
-  u8g2.setFont(u8g2_font_6x10_tr);
-  u8g2.drawStr(0, 20, msg);
-  u8g2.drawStr(0, 40, "Please wait...");
-  u8g2.sendBuffer();
-}
 
 void oled_show_countdown(int secondsLeft) {
   u8g2.clearBuffer();
@@ -62,15 +75,38 @@ void oled_show_countdown(int secondsLeft) {
   u8g2.sendBuffer();
 }
 
-void oled_connection_status(bool connected) {
+void oled_show_status(const char *msg) {
   u8g2.clearBuffer();
   u8g2.setFont(u8g2_font_6x10_tr);
-  if (connected) {
-    u8g2.drawStr(10, 30, "Device");
-    u8g2.drawStr(10, 50, "Connected");
-  } else {
-    u8g2.drawStr(10, 30, "Please Connect");
-    u8g2.drawStr(10, 50, "Your Device");
-  }
+  u8g2.drawStr(0, 20, msg);
+  u8g2.drawStr(0, 40, "Please wait...");
   u8g2.sendBuffer();
 }
+
+
+// void oled_update(double glucose, double temperature) {
+//   u8g2.clearBuffer();
+//   u8g2.setFont(u8g2_font_6x10_tr);
+
+//   char buf[32];
+//   sprintf(buf, "Glucose: %.2f mg/dL", glucose);
+//   u8g2.drawStr(0, 20, buf);
+  
+//   sprintf(buf, "Temp: %.2f C", temperature);
+//   u8g2.drawStr(0, 40, buf);
+
+//   u8g2.sendBuffer();
+// }
+
+// void oled_connection_status(bool connected) {
+//   u8g2.clearBuffer();
+//   u8g2.setFont(u8g2_font_6x10_tr);
+//   if (connected) {
+//     u8g2.drawStr(10, 30, "Device");
+//     u8g2.drawStr(10, 50, "Connected");
+//   } else {
+//     u8g2.drawStr(10, 30, "Please Connect");
+//     u8g2.drawStr(10, 50, "Your Device");
+//   }
+//   u8g2.sendBuffer();
+// }

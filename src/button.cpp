@@ -33,6 +33,7 @@ void button_update() {
         if (btn1PressTime > 0 && !btn1Held) {
             // Released before 5s → clear readings
             oled_clear_readings();
+            oled_show_screen(0.0, 0.0, false);
         }
         btn1PressTime = 0;
         btn1Held = false;
